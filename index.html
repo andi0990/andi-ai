@@ -1,194 +1,159 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANDI AI 8.0</title>
+<title>ANDI AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050b18;color:#eaf6ff;font-family:Arial,sans-serif}
-header{text-align:center;padding:20px;background:#08172b;border-bottom:1px solid #00cfff55}
+body{margin:0;background:#050816;color:#eaf6ff;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px;background:#08172b;border-bottom:1px solid #00d9ff}
 h1{color:#00d9ff;letter-spacing:4px;margin:5px}
-header p{color:#91b8d2;font-size:12px}
-.container{max-width:650px;margin:auto;padding:15px}
-.core{width:120px;height:120px;border-radius:50%;margin:20px auto;background:radial-gradient(circle,#00d9ff,#064b91,#071226);box-shadow:0 0 35px #00cfff;display:flex;align-items:center;justify-content:center;font-size:42px;animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 60px #00d9ff}}
-#status{text-align:center;color:#00d9ff;margin:15px;font-size:13px}
-.chat{height:340px;overflow-y:auto;background:#091528;border:1px solid #17446b;border-radius:12px;padding:12px}
-.msg{padding:12px;margin:9px 0;border-radius:10px;line-height:1.5;overflow-wrap:anywhere}
-.bot{background:#102b46;border-left:3px solid #00d9ff}
-.user{background:#173b35;border-left:3px solid #00e6a0;text-align:right}
-.inputrow{display:flex;gap:7px;margin-top:12px}
-input,textarea{background:#0c1c30;color:white;border:1px solid #17618c;border-radius:9px;padding:13px;font-size:15px;width:100%;outline:none}
-button{background:#007bbd;color:white;border:0;border-radius:9px;padding:12px;font-weight:bold}
-.controls{display:flex;gap:7px;margin-top:9px}
+.container{max-width:850px;margin:auto;padding:15px}
+.core{height:120px;width:120px;margin:20px auto;border-radius:50%;background:radial-gradient(circle,#00d9ff,#06405a,#020617);box-shadow:0 0 35px #00d9ff;display:flex;align-items:center;justify-content:center;font-size:42px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#status{text-align:center;color:#00d9ff;font-size:14px}
+#chat{height:360px;overflow-y:auto;background:#08172b;border:1px solid #123c5a;border-radius:15px;padding:15px;margin:15px 0}
+.user{background:#075985;padding:10px;border-radius:12px;margin:10px 0 10px 20%}
+.bot{background:#102a43;padding:10px;border-radius:12px;margin:10px 20% 10px 0;border-left:3px solid #00d9ff}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #00d9ff;background:#020617;color:white;font-size:16px}
+button{padding:12px;border:0;border-radius:10px;background:#00a8cc;color:white;font-weight:bold;cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .controls button{flex:1}
-.panel{background:#091528;border:1px solid #17446b;border-radius:12px;padding:13px;margin-top:17px}
-h3{color:#00d9ff}
-.small{font-size:12px;color:#9bb9ce}
-.delete{background:#a52b36}
+.teach{background:#08172b;padding:15px;border-radius:15px;margin-top:20px}
+.delete{background:#991b1b}
 </style>
 </head>
 <body>
-
 <header>
-<h1>ANDI AI 8.0</h1>
+<h1>ANDI AI</h1>
 <p>YOUR PERSONAL INTELLIGENT ASSISTANT</p>
 </header>
-
 <div class="container">
-<div class="core">AI</div>
-<div id="status">ANDI AI IS READY</div>
-
-<div class="chat" id="chat">
-<div class="msg bot">Sannu! Ni ANDI AI ne. 😊<br>Me zan taimaka maka da shi yau?</div>
+<div class="core">🤖</div>
+<p id="status">● ANDI AI IS READY</p>
+<div id="chat">
+<div class="bot">Sannu! Ni ANDI AI ne. 🤖<br>Ka yi tambayarka da Hausa ko English.</div>
 </div>
-
-<div class="inputrow">
 <input id="question" placeholder="Rubuta tambayarka...">
-<button onclick="sendMessage()">SEND</button>
-</div>
-
 <div class="controls">
-<button onclick="startVoice('ha-NG')">🎤 Hausa</button>
-<button onclick="startVoice('en-US')">🎤 English</button>
+<button onclick="sendMessage()">SEND</button>
+<button onclick="startVoice('ha')">🎤 Hausa</button>
+<button onclick="startVoice('en')">🎤 English</button>
 <button onclick="stopVoice()">STOP</button>
 </div>
-
-<div class="panel">
-<h3>🧠 TEACH ANDI</h3>
-<p class="small">Koya wa ANDI sababbin tambayoyi da amsoshi.</p>
+<div class="teach">
+<h3>TEACH ANDI</h3>
+<p>Koya wa ANDI sababbin tambayoyi da amsoshi.</p>
 <input id="newQuestion" placeholder="Tambaya / Question">
+<br><br>
 <textarea id="newAnswerHa" rows="2" placeholder="Amsa da Hausa"></textarea>
+<br><br>
 <textarea id="newAnswerEn" rows="2" placeholder="Answer in English"></textarea>
+<div class="controls">
 <button onclick="saveKnowledge()">SAVE</button>
 <button class="delete" onclick="clearKnowledge()">DELETE MEMORY</button>
-<p class="small" id="savedCount">Saved: 0</p>
+</div>
+<p id="savedCount">Saved: 0</p>
 </div>
 </div>
-
 <script>
-window.onerror=function(m,l){alert("KUSKURE: "+m+" layi "+l);};
 const chat=document.getElementById("chat");
 const input=document.getElementById("question");
 const statusText=document.getElementById("status");
 
-function normalize(s){
- return s.toLowerCase().normalize("NFD")
- .replace(/[\u0300-\u036f]/g,"")
- .replace(/[^\w\s']/g," ")
- .replace(/\s+/g," ").trim();
+function normalize(text){
+  return text.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
 }
-
-function detectLanguage(s){
- const q=normalize(s);
- const hausa=[
- "sannu","salam","ina","waye","menene","yaya",
- "mota","aboki","abokina","nagode","na gode",
- "don Allah","zan","kana","kake","nawa","ake",
- "mahaliccinka","ina son"
- ];
- return hausa.some(w=>q.includes(normalize(w)))?"ha":"en";
+function detectLanguage(text){
+  const hausa=["sannu","ina","yaya","lafiya","na","me","menene","wane","kana","zan","koya","bude","godiya","ina son","assalamu","kwananka","sunanka","aiki","lafiya lau"];
+  const q=" "+normalize(text)+" ";
+  return hausa.some(w=>q.includes(" "+w+" "))?"ha":"en";
 }
 
 const knowledge=[
-{keys:["sannu","salam","hello","hi","ina kwana"],ha:"Wa alaikumus salam! Yaya kake? Ina nan a shirye domin taimaka maka.",en:"Hello! I am ready to help you."},
-{keys:["waye kai","who are you","menene sunanka","what is your name"],ha:"Sunana ANDI AI, mataimakinka na fasaha.",en:"My name is ANDI AI, your intelligent assistant."},
-{keys:["waye andi","who is andi","who is alaji andi","who created you","waye ya kirkire ka"],ha:"USAMA ANDI IDRIS ne wanda ya kirkiro ni, shi ne uban gidana, kuma shi ne zan yima biyayya.",en:"USAMA IDRIS ANDI created me, he's my boss, and i love him."},
-{keys:["sunan abokina","who is my friend","what is my friend's name"],ha:"Sunan abokinka shi ne khalifa, BOLAJEE, Muhammad, aminu, da nazifi.",en:"Your friend's name is khalifa, BOLAJEE, Muhammad, Aminu, and nazifi."},
-{keys:["menene ai","what is ai","artificial intelligence"],ha:"AI na nufin Artificial Intelligence. Fasaha ce da ke bai wa kwamfuta damar yin ayyukan da ke bukatar basira.",en:"AI means Artificial Intelligence. It enables computers to perform tasks that normally require human intelligence."},
-{keys:["menene robot","what is a robot","robotics"],ha:"Robot na'ura ce da aka tsara domin yin aiki ta atomatik ko bisa umarnin mutum.",en:"A robot is a programmable machine that performs tasks automatically or under human control."},
-{keys:["menene programming","what is programming","coding"],ha:"Programming shi ne rubuta umarni da kwamfuta za ta bi domin yin aiki.",en:"Programming is writing instructions that tell a computer what to do."},
-{keys:["menene python","what is python"],ha:"Python yaren programming ne da ake amfani da shi wajen AI, automation da software.",en:"Python is a programming language used in AI, automation and software."},
-{keys:["menene c++","what is c++"],ha:"C++ yaren programming ne mai ƙarfi da ake amfani da shi wajen software, games da embedded systems.",en:"C++ is a powerful programming language used for software, games and embedded systems."},
-{keys:["menene html","what is html"],ha:"HTML yana tsara tsarin shafin yanar gizo.",en:"HTML structures web pages."},
-{keys:["menene css","what is css"],ha:"CSS yana tsara launi, girma da kyawun shafin yanar gizo.",en:"CSS controls the appearance and layout of web pages."},
-{keys:["menene javascript","what is javascript"],ha:"JavaScript yare ne da ke sa shafukan yanar gizo su yi hulɗa da mai amfani.",en:"JavaScript makes websites interactive."},
-{keys:["menene electronics","what is electronics"],ha:"Electronics fanni ne da ke nazarin circuits da na'urorin lantarki.",en:"Electronics is the study and application of electronic circuits and devices."},
-{keys:["menene resistor","what is resistor"],ha:"Resistor yana rage ko iyakance gudanawar current a circuit.",en:"A resistor limits current flow in a circuit."},
-{keys:["menene capacitor","what is capacitor"],ha:"Capacitor yana adana cajin lantarki na ɗan lokaci.",en:"A capacitor temporarily stores electrical charge."},
-{keys:["menene voltage","what is voltage"],ha:"Voltage shi ne bambancin ƙarfin lantarki tsakanin maki biyu. Ana auna shi da Volt.",en:"Voltage is electrical potential difference, measured in volts."},
-{keys:["menene current","what is electric current"],ha:"Current shi ne gudanawar cajin lantarki. Ana auna shi da Ampere.",en:"Current is the flow of electric charge, measured in amperes."},
-{keys:["menene obd2","what is obd2"],ha:"OBD2 tsarin binciken matsalolin mota ne da ke taimakawa karanta fault codes.",en:"OBD2 is a vehicle diagnostic system used to read trouble codes and vehicle data."},
-{keys:["menene scanner mota","what is car scanner"],ha:"Car scanner na'ura ce da ake amfani da ita wajen binciken matsalolin mota.",en:"A car scanner is a tool used to diagnose vehicle problems."},
-{keys:["menene cng","what is cng"],ha:"CNG na nufin Compressed Natural Gas. Ana iya amfani da shi a matsayin makamashin mota.",en:"CNG means Compressed Natural Gas. It can be used as vehicle fuel."},
-{keys:["menene engine","what is engine"],ha:"Engine na'ura ce da ke canza makamashi zuwa mechanical power.",en:"An engine converts energy into mechanical power."},
-{keys:["menene sensor","what is sensor"],ha:"Sensor yana gano canje-canje kamar zafi, matsin lamba ko motsi.",en:"A sensor detects changes such as temperature, pressure or movement."},
-{keys:["menene ecu","what is ecu"],ha:"ECU na nufin Electronic Control Unit. Computer ne da ke sarrafa wasu ayyukan mota.",en:"ECU means Electronic Control Unit. It controls certain vehicle functions."},
-{keys:["menene science","what is science"],ha:"Science hanya ce ta fahimtar duniya ta hanyar bincike da gwaji.",en:"Science is the systematic study of the world through observation and experiments."},
-{keys:["menene machine learning","what is machine learning"],ha:"Machine Learning wani bangare ne na AI da ke koyon alamu daga bayanai.",en:"Machine learning is a branch of AI that learns patterns from data."},
-{keys:["menene database","what is database"],ha:"Database wuri ne da ake adana bayanai cikin tsari.",en:"A database is an organized collection of data."},
-{keys:["na gode","thank you","thanks"],ha:"Ba komai! Ina farin cikin taimaka maka.",en:"You're welcome! I am happy to help you."},
-{keys:["ina son ka","i love you"],ha:"Na gode! Ina nan domin taimaka maka sir. 😊",en:"Thank you! I am here to help you sir. 😊"}
+{keys:["sannu","salam","hello","hi","ina kwana"],ha:"Wa alaikumus salam! Yaya kake? Ina nan a shirye domin in taimaka maka.",en:"Hello! I am ready to help you."},
+{keys:["who are you","wane kai","kai wa"],ha:"Ni ne ANDI AI, mataimakin ka mai hankali.",en:"I am ANDI AI, your intelligent assistant."},
+{keys:["what is your name","menene sunanka","sunanka"],ha:"Sunana ANDI AI.",en:"My name is ANDI AI."},
+{keys:["who made you","who created you","wa ya kirkiro ka","wa ya yi ka"],ha:"USAMA ANDI IDRIS ne ya kirkiro ni, shi ne uban gidana .",en:"I was created by USAMA ANDI IDRIS, and he's my boss."},
+{keys:["your friend","abokin ka"],ha:"Abokaina su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI.",en:"My friends are KHALIFA, BOLAGEE, MUHAMMAD, AMINU and NAZIFI."},
+{keys:["artificial intelligence","what is ai","menene ai"],ha:"AI wata fasaha ce da ke ba kwamfuta damar yin ayyuka masu bukatar hankali.",en:"AI is technology that enables computers to perform tasks requiring intelligence."},
+{keys:["robot","menene robot"],ha:"Robot na'ura ce da ke yin aiki ta atomatik.",en:"A robot is a machine that performs tasks automatically."},
+{keys:["programming","what is programming"],ha:"Programming shi ne rubuta umarni da kwamfuta ke bi.",en:"Programming is writing instructions that tell a computer what to do."},
+{keys:["python"],ha:"Python yaren programming ne da ake amfani da shi wajen AI da software.",en:"Python is a programming language used for AI and software."},
+{keys:["electronics","what is electronics"],ha:"Electronics reshe ne na kimiyya da ke nazarin wutar lantarki.",en:"Electronics is the branch of science dealing with electric circuits."},
+{keys:["capacitor","what is capacitor"],ha:"Capacitor yana adana cajin lantarki.",en:"A capacitor stores electrical charge."},
+{keys:["voltage","what is voltage"],ha:"Voltage shi ne karfin da ke tura wutar lantarki a circuit.",en:"Voltage is the force that pushes electric current through a circuit."},
+{keys:["electric current","what is electric current"],ha:"Electric current shi ne gudun cajin lantarki.",en:"Electric current is the flow of electric charge."},
+{keys:["cng"],ha:"CNG iska ce ta halitta da aka matse, ana amfani da ita a matsayin man ababen hawa.",en:"CNG is compressed natural gas used as vehicle fuel."},
+{keys:["sensor","what is sensor"],ha:"Sensor na'ura ce da ke gano canji kamar zafi ko haske.",en:"A sensor detects changes such as temperature or light."},
+{keys:["science","what is science"],ha:"Kimiyya nazari ne na tsari kan duniya ta hanyar gwaji.",en:"Science is systematic study of the world through observation and experiments."},
+{keys:["machine learning"],ha:"Machine learning reshe ne na AI da kwamfuta ke koyo daga bayanai.",en:"Machine learning is a branch of AI where computers learn from data."},
+{keys:["thank you","na gode"],ha:"Ba komai, ina farin cikin taimaka maka. 😊",en:"You are welcome! I am happy to help you. 😊"},
+{keys:["i love you","ina son ka"],ha:"Na gode! Ina son taimaka maka. ❤️",en:"Thank you! I am happy to help you. ❤️"}
 ];
 
-function loadMemory(){
- try{return JSON.parse(localStorage.getItem("andiKnowledge")||"[]")}
- catch(e){return []}
-}
-let custom=loadMemory();
+let custom=[];
+try{custom=JSON.parse(localStorage.getItem("andiKnowledge"))||[];}catch(e){custom=[];}
 
 function addMessage(text,type){
- const d=document.createElement("div");
- d.className="msg "+type;
- d.textContent=text;
- chat.appendChild(d);
- chat.scrollTop=chat.scrollHeight;
+  const d=document.createElement("div");
+  d.className=type;
+  d.textContent=text;
+  chat.appendChild(d);
+  chat.scrollTop=chat.scrollHeight;
 }
 
-function openApp(name){
- const apps={
- whatsapp:"https://wa.me/",
- youtube:"https://m.youtube.com/",
- google:"https://www.google.com/",
- facebook:"https://www.facebook.com/",
- telegram:"https://t.me/",
- maps:"https://www.google.com/maps/"
- };
- window.location.href=apps[name];
-}
-
+const apps={
+  whatsapp:"https://wa.me/",
+  youtube:"https://www.youtube.com/",
+  facebook:"https://www.facebook.com/",
+  instagram:"https://www.instagram.com/",
+  telegram:"https://t.me/",
+  chrome:"https://www.google.com/",
+  google:"https://www.google.com/",
+  maps:"https://www.google.com/maps"
+};
 function appCommand(q){
- const commands=[
- {names:["whatsapp","whats app"],key:"whatsapp",ha:"Zan buɗe WhatsApp yanzu.",en:"Opening WhatsApp now."},
- {names:["youtube","you tube"],key:"youtube",ha:"Zan buɗe YouTube yanzu.",en:"Opening YouTube now."},
- {names:["google"],key:"google",ha:"Zan buɗe Google yanzu.",en:"Opening Google now."},
- {names:["facebook"],key:"facebook",ha:"Zan buɗe Facebook yanzu.",en:"Opening Facebook now."},
- {names:["telegram"],key:"telegram",ha:"Zan buɗe Telegram yanzu.",en:"Opening Telegram now."},
- {names:["maps","google maps"],key:"maps",ha:"Zan buɗe taswira yanzu.",en:"Opening Maps now."}
- ];
- for(const app of commands){
-  if(app.names.some(n=>q.includes(n))){
-   return app;
+  const commands=[
+    {names:["whatsapp"],key:"whatsapp",ha:"Zan bude WhatsApp yanzu.",en:"Opening WhatsApp now."},
+    {names:["youtube","you tube"],key:"youtube",ha:"Zan bude YouTube yanzu.",en:"Opening YouTube now."},
+    {names:["facebook"],key:"facebook",ha:"Zan bude Facebook yanzu.",en:"Opening Facebook now."},
+    {names:["instagram"],key:"instagram",ha:"Zan bude Instagram yanzu.",en:"Opening Instagram now."},
+    {names:["telegram"],key:"telegram",ha:"Zan bude Telegram yanzu.",en:"Opening Telegram now."},
+    {names:["chrome","google"],key:"google",ha:"Zan bude Google yanzu.",en:"Opening Google now."},
+    {names:["maps","taswira"],key:"maps",ha:"Zan bude Maps yanzu.",en:"Opening Maps now."}
+  ];
+  if(q.includes("bude")||q.includes("open")||q.includes("je")){
+    for(const app of commands){
+      if(app.names.some(n=>q.includes(n)))return app;
+    }
   }
- }
- return null;
+  return null;
 }
+function openApp(key){window.open(apps[key],"_blank");}
 
 function findAnswer(question,lang){
- const q=normalize(question);
- const all=[...custom,...knowledge];
- let best=null,scoreBest=0;
-
- for(const item of all){
-  for(const key of item.keys){
-   const k=normalize(key);
-   let score=0;
-   if(q===k)score=100;
-   else if(q.includes(k))score=60+k.length/10;
-   else if(k.includes(q)&&q.length>3)score=35;
-   if(score>scoreBest){scoreBest=score;best=item;}
+  const q=normalize(question);
+  const all=[...custom,...knowledge];
+  let best=null,scoreBest=0;
+  for(const item of all){
+    let score=0;
+    for(const key of item.keys){
+      const k=normalize(key);
+      if(q===k)score+=100;
+      else if(q.includes(k))score+=60+k.length;
+      else if(k.includes(q)&&q.length>3)score+=35;
+    }
+    if(score>scoreBest){scoreBest=score;best=item;}
   }
- }
- if(best&&scoreBest>=35)return lang==="ha"?best.ha:best.en;
-
- return lang==="ha"
- ?"Yi hakuri sir, ban san amsar wannan tambayar ba tukuna. Za ka iya koya mini ta sashen TEACH ANDI."
- :"Sorry sir, I don't know that answer yet. You can teach me using the TEACH ANDI section.";
+  if(best&&scoreBest>=35)return lang==="ha"?best.ha:best.en;
+  return lang==="ha"
+    ?"Yi hakuri, ban san amsar wannan tambayar ba tukuna. Za ka iya koya min a TEACH ANDI."
+    :"Sorry sir, I do not know that answer yet. You can teach me using the TEACH ANDI section.";
 }
 
-async function askANDI(sako,lang){
+async function askANDI(sako){
   let key=localStorage.getItem("groq_key");
   if(!key){
     key=prompt("Saka Groq API key dinka (gsk_...):");
@@ -203,7 +168,7 @@ async function askANDI(sako,lang){
     body:JSON.stringify({
       model:"openai/gpt-oss-120b",
       messages:[
-        {role:"system",content:"Kai ne ANDI AI, mataimaki mai hankali da aka gina a Najeriya. Ka amsa da harshen da aka yi maka magana. Idan Hausa ne, ka amsa da Hausa mai sauki da ladabi."},
+        {role:"system",content:"Kai ne ANDI AI, mataimaki mai hankali da USAMA ANDI IDRIS ya gina a Najeriya. Ka amsa da harshen da aka yi maka magana. Idan Hausa ne, ka amsa da Hausa mai sauki da ladabi."},
         {role:"user",content:sako}
       ]
     })
@@ -215,12 +180,10 @@ async function askANDI(sako,lang){
 async function sendMessage(){
   const original=input.value.trim();
   if(!original)return;
-
   addMessage(original,"user");
   input.value="";
   const q=normalize(original);
   const lang=detectLanguage(original);
-
   const app=appCommand(q);
   if(app){
     const answer=lang==="ha"?app.ha:app.en;
@@ -229,10 +192,9 @@ async function sendMessage(){
     setTimeout(()=>openApp(app.key),700);
     return;
   }
-
   addMessage(lang==="ha"?"Ina tunani...":"Thinking...","bot");
   try{
-    const answer=await askANDI(original,lang);
+    const answer=await askANDI(original);
     addMessage(answer,"bot");
     speak(answer,lang);
   }catch(e){
@@ -240,74 +202,69 @@ async function sendMessage(){
     addMessage(answer,"bot");
     speak(answer,lang);
   }
-
+}
 input.addEventListener("keydown",e=>{
- if(e.key==="Enter")sendMessage();
+  if(e.key==="Enter")sendMessage();
 });
 
 function speak(text,lang){
- if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);
- u.lang=lang==="ha"?"ha-NG":"en-US";
- u.rate=0.9;
- speechSynthesis.speak(u);
+  if(!("speechSynthesis" in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang=lang==="ha"?"ha-NG":"en-US";
+  u.rate=0.9;
+  speechSynthesis.speak(u);
 }
 
 let recognition=null;
 function startVoice(lang){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){
-  statusText.textContent="MICROPHONE NOT SUPPORTED";
-  return;
- }
- if(recognition)recognition.stop();
- recognition=new SR();
- recognition.lang=lang;
- recognition.continuous=false;
- recognition.interimResults=false;
- recognition.onstart=()=>statusText.textContent="ANDI IS LISTENING...";
- recognition.onresult=e=>{
-  input.value=e.results[0][0].transcript;
-  sendMessage();
- };
- recognition.onerror=e=>statusText.textContent="VOICE ERROR: "+e.error;
- recognition.onend=()=>statusText.textContent="ANDI AI IS READY";
- recognition.start();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){statusText.textContent="MICROPHONE NOT SUPPORTED";return;}
+  recognition=new SR();
+  recognition.lang=lang==="ha"?"ha-NG":"en-US";
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+  statusText.textContent=lang==="ha"?"INA SAURARO...":"LISTENING...";
+  recognition.onresult=e=>{
+    input.value=e.results[0][0].transcript;
+    statusText.textContent="● ANDI AI IS READY";
+    sendMessage();
+  };
+  recognition.onerror=()=>{statusText.textContent="VOICE ERROR";};
+  recognition.onend=()=>{statusText.textContent="● ANDI AI IS READY";};
+  recognition.start();
 }
-
 function stopVoice(){
- if(recognition)recognition.stop();
- if("speechSynthesis" in window)speechSynthesis.cancel();
- statusText.textContent="VOICE STOPPED";
+  if(recognition)recognition.stop();
+  speechSynthesis.cancel();
+  statusText.textContent="VOICE STOPPED";
 }
 
 function saveKnowledge(){
- const q=document.getElementById("newQuestion").value.trim();
- const ha=document.getElementById("newAnswerHa").value.trim();
- const en=document.getElementById("newAnswerEn").value.trim();
- if(!q||!ha||!en){
-  alert("Cika tambaya da amsoshin Hausa da English.");
-  return;
- }
- custom.push({keys:[q],ha:ha,en:en});
- localStorage.setItem("andiKnowledge",JSON.stringify(custom));
- document.getElementById("newQuestion").value="";
- document.getElementById("newAnswerHa").value="";
- document.getElementById("newAnswerEn").value="";
- updateCount();
- alert("ANDI ya koyi sabon abu!");
+  const q=document.getElementById("newQuestion").value.trim();
+  const ha=document.getElementById("newAnswerHa").value.trim();
+  const en=document.getElementById("newAnswerEn").value.trim();
+  if(!q||(!ha&&!en)){
+    alert("Cika tambaya da amsa daya a kalla.");
+    return;
+  }
+  custom.push({keys:[q],ha:ha||en,en:en||ha});
+  localStorage.setItem("andiKnowledge",JSON.stringify(custom));
+  document.getElementById("newQuestion").value="";
+  document.getElementById("newAnswerHa").value="";
+  document.getElementById("newAnswerEn").value="";
+  updateCount();
+  alert("ANDI ya koyi sabon abu!");
 }
-
 function clearKnowledge(){
- if(!confirm("Kana son share duk bayanan da ka koya wa ANDI?"))return;
- custom=[];
- localStorage.removeItem("andiKnowledge");
- updateCount();
+  if(confirm("Kana son share duk bayanan da ka koya wa ANDI?")){
+    custom=[];
+    localStorage.removeItem("andiKnowledge");
+    updateCount();
+  }
 }
-
 function updateCount(){
- document.getElementById("savedCount").textContent="Saved questions: "+custom.length;
+  document.getElementById("savedCount").textContent="Saved questions: "+custom.length;
 }
 updateCount();
 </script>
