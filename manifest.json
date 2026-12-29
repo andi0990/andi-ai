@@ -1,24 +1,17 @@
 {
-  "id": "/andi-ai/",
   "name": "ANDI AI",
-  "short_name": "ANDI",
-  "description": "ANDI AI Personal Intelligent Assistant",
+  "short_name": "ANDI AI",
   "start_url": "/andi-ai/",
   "scope": "/andi-ai/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#050b18",
-  "theme_color": "#050b18",
+  "background_color": "#050816",
+  "theme_color": "#08172b",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
+      "src": "a_clean_high_contrast_futuristic_neon_tech_logo_i.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
