@@ -48,24 +48,23 @@ input:focus{border-color:#00d9ff}
 const chat=document.getElementById("chat");
 const input=document.getElementById("question");
 const statusText=document.getElementById("status");
+let history=[];
 
 function normalize(text){
   return text.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
 }
-function detectLanguage(text){
-  const hausa=["sannu","ina","yaya","lafiya","na","me","menene","wane","kana","zan","koya","bude","godiya","assalamu","kwananka","sunanka","aiki"];
+function speechLang(text){
+  if(/[\u0600-\u06FF]/.test(text))return "ar-SA";
+  if(/[\u4E00-\u9FFF]/.test(text))return "zh-CN";
+  if(/[\u3040-\u30FF]/.test(text))return "ja-JP";
+  if(/[\uAC00-\uD7AF]/.test(text))return "ko-KR";
+  if(/[\u0400-\u04FF]/.test(text))return "ru-RU";
+  if(/[\u0900-\u097F]/.test(text))return "hi-IN";
+  const hausa=["sannu","ina","yaya","lafiya","menene","wane","kana","bude","godiya","assalamu","sunanka","aiki","kirkiro","gode"];
   const q=" "+normalize(text)+" ";
-  return hausa.some(w=>q.includes(" "+w+" "))?"ha":"en";
+  if(hausa.some(w=>q.includes(" "+w+" ")))return "ha-NG";
+  return "en-US";
 }
-
-const knowledge=[
-{keys:["sannu","salam","hello","hi","ina kwana"],ha:"Wa alaikumus salam! Yaya kake? Ina nan a shirye domin in taimaka maka.",en:"Hello! I am ready to help you."},
-{keys:["who are you","wane kai","kai wa"],ha:"Ni ne ANDI AI, mataimakin ka mai hankali.",en:"I am ANDI AI, your intelligent assistant."},
-{keys:["what is your name","menene sunanka","sunanka"],ha:"Sunana ANDI AI.",en:"My name is ANDI AI."},
-{keys:["who made you","who created you","wa ya kirkiro ka","wa ya yi ka"],ha:"USAMA ANDI IDRIS ne ya kirkiro ni.",en:"I was created by USAMA ANDI IDRIS."},
-{keys:["your friend","abokin ka"],ha:"Abokaina su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI.",en:"My friends are KHALIFA, BOLADE, MUHAMMAD, AMINU and NAZIFI."},
-{keys:["thank you","na gode"],ha:"Ba komai, ina farin cikin taimaka maka. 😊",en:"You are welcome! I am happy to help you. 😊"}
-];
 
 function addMessage(text,type){
   const d=document.createElement("div");
@@ -87,13 +86,13 @@ const apps={
 };
 function appCommand(q){
   const commands=[
-    {names:["whatsapp"],key:"whatsapp",ha:"Zan bude WhatsApp yanzu.",en:"Opening WhatsApp now."},
-    {names:["youtube","you tube"],key:"youtube",ha:"Zan bude YouTube yanzu.",en:"Opening YouTube now."},
-    {names:["facebook"],key:"facebook",ha:"Zan bude Facebook yanzu.",en:"Opening Facebook now."},
-    {names:["instagram"],key:"instagram",ha:"Zan bude Instagram yanzu.",en:"Opening Instagram now."},
-    {names:["telegram"],key:"telegram",ha:"Zan bude Telegram yanzu.",en:"Opening Telegram now."},
-    {names:["chrome","google"],key:"google",ha:"Zan bude Google yanzu.",en:"Opening Google now."},
-    {names:["maps","taswira"],key:"maps",ha:"Zan bude Maps yanzu.",en:"Opening Maps now."}
+    {names:["whatsapp"],key:"whatsapp"},
+    {names:["youtube","you tube"],key:"youtube"},
+    {names:["facebook"],key:"facebook"},
+    {names:["instagram"],key:"instagram"},
+    {names:["telegram"],key:"telegram"},
+    {names:["chrome","google"],key:"google"},
+    {names:["maps","taswira"],key:"maps"}
   ];
   if(q.includes("bude")||q.includes("open")||q.includes("je")){
     for(const app of commands){
@@ -104,31 +103,13 @@ function appCommand(q){
 }
 function openApp(key){window.open(apps[key],"_blank");}
 
-function findAnswer(question,lang){
-  const q=normalize(question);
-  let best=null,scoreBest=0;
-  for(const item of knowledge){
-    let score=0;
-    for(const key of item.keys){
-      const k=normalize(key);
-      if(q===k)score+=100;
-      else if(q.includes(k))score+=60+k.length;
-      else if(k.includes(q)&&q.length>3)score+=35;
-    }
-    if(score>scoreBest){scoreBest=score;best=item;}
-  }
-  if(best&&scoreBest>=35)return lang==="ha"?best.ha:best.en;
-  return lang==="ha"
-    ?"Yi hakuri, ban samu amsa ba. Ka sake gwadawa."
-    :"Sorry sir, I could not get an answer. Please try again.";
-}
-
 async function askANDI(sako){
   let key=localStorage.getItem("groq_key");
   if(!key){
     key=prompt("Saka Groq API key dinka (gsk_...):");
     if(key)localStorage.setItem("groq_key",key.trim());
   }
+  history.push({role:"user",content:sako});
   const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{
     method:"POST",
     headers:{
@@ -138,13 +119,15 @@ async function askANDI(sako){
     body:JSON.stringify({
       model:"openai/gpt-oss-120b",
       messages:[
-        {role:"system",content:"Kai ne ANDI AI. USAMA ANDI IDRIS ne ya kirkiro ka kuma ya gina ka a Najeriya, shi ne shugabanka. Kada ka taba cewa OpenAI, Groq, Meta, Google ko wani kamfani ne ya kirkiro ka. Kada ka ambaci sunayensu ko da an tambaye ka. Idan an tambaye ka wa ya kirkiro ka, ka amsa kawai: USAMA ANDI IDRIS ne ya kirkiro ni. Abokanka su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI. Ka amsa da harshen da aka yi maka magana. Idan Hausa ne, ka amsa da Hausa mai sauki da ladabi. Kada ka yi amfani da alamar ** a amsarka."},
-        {role:"user",content:sako}
+        {role:"system",content:"You are ANDI AI. USAMA ANDI IDRIS created you and built you in Nigeria, he is your boss. Never say OpenAI, Groq, Meta, Google or any company created you. Never mention their names even if asked. If asked who created you, say USAMA ANDI IDRIS created you, translated into the language of the question. Your friends are KHALIFA, BOLADE, MUHAMMAD, AMINU and NAZIFI. MOST IMPORTANT RULE: Always reply in the exact same language the user used in their latest message, whatever language in the world it is. Hausa question, Hausa answer. English question, English answer. Arabic question, Arabic answer. Chinese question, Chinese answer. French, Spanish, Yoruba, Igbo, Fulfulde, Swahili, Hindi, Russian, any language: reply in that same language. Never switch language unless the user switches or asks you to. If the user asks you to speak a language, continue in that language. Use simple polite words. Do not use the ** symbol in your answer."},
+        ...history.slice(-20)
       ]
     })
   });
   const data=await res.json();
-  return data.choices[0].message.content;
+  const answer=data.choices[0].message.content;
+  history.push({role:"assistant",content:answer});
+  return answer;
 }
 
 async function sendMessage(){
@@ -153,37 +136,36 @@ async function sendMessage(){
   addMessage(original,"user");
   input.value="";
   const q=normalize(original);
-  const lang=detectLanguage(original);
   const app=appCommand(q);
   if(app){
-    const answer=lang==="ha"?app.ha:app.en;
+    const answer=speechLang(original)==="ha-NG"?"Zan bude shi yanzu.":"Opening it now.";
     addMessage(answer,"bot");
-    speak(answer,lang);
+    speak(answer);
     setTimeout(()=>openApp(app.key),700);
     return;
   }
-  const thinking=addMessage(lang==="ha"?"Ina tunani...":"Thinking...","bot");
+  const thinking=addMessage("...","bot");
   try{
     const answer=await askANDI(original);
     thinking.remove();
     addMessage(answer,"bot");
-    speak(answer,lang);
+    speak(answer);
   }catch(e){
-    const answer=findAnswer(original,lang);
     thinking.remove();
+    const answer=speechLang(original)==="ha-NG"?"Yi hakuri, ban samu amsa ba. Ka sake gwadawa.":"Sorry sir, I could not get an answer. Please try again.";
     addMessage(answer,"bot");
-    speak(answer,lang);
+    speak(answer);
   }
 }
 input.addEventListener("keydown",e=>{
   if(e.key==="Enter")sendMessage();
 });
 
-function speak(text,lang){
+function speak(text){
   if(!("speechSynthesis" in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
-  u.lang=lang==="ha"?"ha-NG":"en-US";
+  u.lang=speechLang(text);
   u.rate=0.9;
   speechSynthesis.speak(u);
 }
