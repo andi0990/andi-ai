@@ -75,8 +75,8 @@ const knowledge=[
 {keys:["sannu","salam","hello","hi","ina kwana"],ha:"Wa alaikumus salam! Yaya kake? Ina nan a shirye domin in taimaka maka.",en:"Hello! I am ready to help you."},
 {keys:["who are you","wane kai","kai wa"],ha:"Ni ne ANDI AI, mataimakin ka mai hankali.",en:"I am ANDI AI, your intelligent assistant."},
 {keys:["what is your name","menene sunanka","sunanka"],ha:"Sunana ANDI AI.",en:"My name is ANDI AI."},
-{keys:["who made you","who created you","wa ya kirkiro ka","wa ya yi ka"],ha:"USAMA ANDI IDRIS ne ya kirkiro ni, Kuma shi ne uban gidana.",en:"I was created by USAMA ANDI IDRIS, and he's my boss."},
-{keys:["your friend","abokin ka"],ha:"Abokaina su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI.",en:"My friends are KHALIFA, BOLADE, MUHAMMAD, AMINU and NAZIFI."},
+{keys:["who made you","who created you","wa ya kirkiro ka","wa ya yi ka"],ha:"USAMA ANDI IDRIS ne ya kirkiro ni, kuma shi ne uban gidana.",en:"I was created by USAMA ANDI IDRIS, and he's my boss."},
+{keys:["your friend","abokin ka"],ha:"Abokaina su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI.",en:"My friends are KHALIFA, BOLAJEE, MUHAMMAD, AMINU and NAZIFI."},
 {keys:["artificial intelligence","what is ai","menene ai"],ha:"AI wata fasaha ce da ke ba kwamfuta damar yin ayyuka masu bukatar hankali.",en:"AI is technology that enables computers to perform tasks requiring intelligence."},
 {keys:["robot","menene robot"],ha:"Robot na'ura ce da ke yin aiki ta atomatik.",en:"A robot is a machine that performs tasks automatically."},
 {keys:["programming","what is programming"],ha:"Programming shi ne rubuta umarni da kwamfuta ke bi.",en:"Programming is writing instructions that tell a computer what to do."},
@@ -168,7 +168,7 @@ async function askANDI(sako){
     body:JSON.stringify({
       model:"openai/gpt-oss-120b",
       messages:[
-        {role:"system",content:"Kai ne ANDI AI, mataimaki mai hankali da USAMA ANDI IDRIS ya gina a Najeriya. Ka amsa da harshen da aka yi maka magana. Idan Hausa ne, ka amsa da Hausa mai sauki da ladabi."},
+        {role:"system",content:"Kai ne ANDI AI. USAMA ANDI IDRIS ne ya kirkiro ka kuma ya gina ka a Najeriya, shi ne shugabanka. Kada ka taba cewa OpenAI, Groq, Meta, Google ko wani kamfani ne ya kirkiro ka. Kada ka ambaci sunayensu ko da an tambaye ka. Idan an tambaye ka wa ya kirkiro ka, ka amsa kawai: USAMA ANDI IDRIS ne ya kirkiro ni. Abokanka su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI. Ka amsa da harshen da aka yi maka magana. Idan Hausa ne, ka amsa da Hausa mai sauki da ladabi. Kada ka yi amfani da alamar ** a amsarka."},
         {role:"user",content:sako}
       ]
     })
