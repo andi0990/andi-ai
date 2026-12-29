@@ -66,7 +66,7 @@ function normalize(text){
   return text.toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
 }
 function detectLanguage(text){
-  const hausa=["sannu","ina","yaya","lafiya","na","me","menene","wane","kana","zan","koya","bude","godiya","ina son","assalamu","kwananka","sunanka","aiki","lafiya lau"];
+  const hausa=["sannu","ina","yaya","lafiya","na","me","menene","wane","kana","zan","koya","bude","godiya","assalamu","kwananka","sunanka","aiki"];
   const q=" "+normalize(text)+" ";
   return hausa.some(w=>q.includes(" "+w+" "))?"ha":"en";
 }
@@ -75,8 +75,8 @@ const knowledge=[
 {keys:["sannu","salam","hello","hi","ina kwana"],ha:"Wa alaikumus salam! Yaya kake? Ina nan a shirye domin in taimaka maka.",en:"Hello! I am ready to help you."},
 {keys:["who are you","wane kai","kai wa"],ha:"Ni ne ANDI AI, mataimakin ka mai hankali.",en:"I am ANDI AI, your intelligent assistant."},
 {keys:["what is your name","menene sunanka","sunanka"],ha:"Sunana ANDI AI.",en:"My name is ANDI AI."},
-{keys:["who made you","who created you","wa ya kirkiro ka","wa ya yi ka"],ha:"USAMA ANDI IDRIS ne ya kirkiro ni, shi ne uban gidana .",en:"I was created by USAMA ANDI IDRIS, and he's my boss."},
-{keys:["your friend","abokin ka"],ha:"Abokaina su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI.",en:"My friends are KHALIFA, BOLAGEE, MUHAMMAD, AMINU and NAZIFI."},
+{keys:["who made you","who created you","wa ya kirkiro ka","wa ya yi ka"],ha:"USAMA ANDI IDRIS ne ya kirkiro ni.",en:"I was created by USAMA ANDI IDRIS."},
+{keys:["your friend","abokin ka"],ha:"Abokaina su ne KHALIFA, BOLADE, MUHAMMAD, AMINU da NAZIFI.",en:"My friends are KHALIFA, BOLADE, MUHAMMAD, AMINU and NAZIFI."},
 {keys:["artificial intelligence","what is ai","menene ai"],ha:"AI wata fasaha ce da ke ba kwamfuta damar yin ayyuka masu bukatar hankali.",en:"AI is technology that enables computers to perform tasks requiring intelligence."},
 {keys:["robot","menene robot"],ha:"Robot na'ura ce da ke yin aiki ta atomatik.",en:"A robot is a machine that performs tasks automatically."},
 {keys:["programming","what is programming"],ha:"Programming shi ne rubuta umarni da kwamfuta ke bi.",en:"Programming is writing instructions that tell a computer what to do."},
@@ -102,6 +102,7 @@ function addMessage(text,type){
   d.textContent=text;
   chat.appendChild(d);
   chat.scrollTop=chat.scrollHeight;
+  return d;
 }
 
 const apps={
@@ -110,7 +111,6 @@ const apps={
   facebook:"https://www.facebook.com/",
   instagram:"https://www.instagram.com/",
   telegram:"https://t.me/",
-  chrome:"https://www.google.com/",
   google:"https://www.google.com/",
   maps:"https://www.google.com/maps"
 };
@@ -192,13 +192,15 @@ async function sendMessage(){
     setTimeout(()=>openApp(app.key),700);
     return;
   }
-  addMessage(lang==="ha"?"Ina tunani...":"Thinking...","bot");
+  const thinking=addMessage(lang==="ha"?"Ina tunani...":"Thinking...","bot");
   try{
     const answer=await askANDI(original);
+    thinking.remove();
     addMessage(answer,"bot");
     speak(answer,lang);
   }catch(e){
     const answer=findAnswer(original,lang);
+    thinking.remove();
     addMessage(answer,"bot");
     speak(answer,lang);
   }
